@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>fiducial_detect</name>
+  <version>0.0.0</version>
+  <description>Fiducial detection based on the aruco library</description>
+  <maintainer email="worldmaker18349276@gmail.com">worldmaker</maintainer>
+  <license>BSD-3-Clause</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>sensor_msgs</depend>
+  <depend>cv_bridge</depend>
+  <depend>fiducial_msgs</depend>
+
+<!--   
+  <depend>compressed_depth_image_transport</depend>
+  <depend>compressed_image_transport</depend>
+  <depend>theora_image_transport</depend>  
+  <depend>roscpp</depend>
+  <depend>tf2_geometry_msgs</depend>
+  <depend>tf2_ros</depend>
+  <depend>tf2</depend>
+  <depend>tf</depend>
+  <depend>visualization_msgs</depend>
+  <depend>vision_msgs</depend>
+  <depend>image_transport</depend>
+  <depend>sensor_msgs</depend>
+  <depend>cv_bridge</depend>
+  <depend>fiducial_msgs</depend>
+  <depend>dynamic_reconfigure</depend>
+ -->
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
