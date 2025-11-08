@@ -140,7 +140,7 @@ class FiducialDetectNode final : public rclcpp::Node {
 
     {
       std::string fiducial_sizes_str;
-      this->get_parameter_or<std::string>("fiducial_sizes", fiducial_sizes_str, "");
+      this->get_parameter_or<std::string>("fiducial_sizes", fiducial_sizes_str, "1-999: 0.14");
       fiducial_sizes = parseFiducialSizes(fiducial_sizes_str);
     }
 
