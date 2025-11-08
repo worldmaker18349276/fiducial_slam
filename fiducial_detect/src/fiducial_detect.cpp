@@ -353,7 +353,7 @@ class FiducialDetectNode final : public rclcpp::Node {
         auto dis = corners[i][j] - projected_points[j];
         err_sq += dis.dot(dis);
       }
-      reprojection_error[i] = err_sq / 4.0;
+      reprojection_error[i] = std::sqrt(err_sq / 4.0);
     }
   }
 };
