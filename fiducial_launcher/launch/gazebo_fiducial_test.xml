@@ -10,8 +10,8 @@
     <arg name="gz_args" value="-r $(var world_path)"/>
   </include>
   
-  <node name="bridge" pkg="ros_ign_bridge" exec="parameter_bridge"
-    args="/camera@sensor_msgs/msg/Image@ignition.msgs.Image" output="screen">
+  <node name="image_bridge" pkg="ros_gz_bridge" exec="parameter_bridge"
+    args="/camera@sensor_msgs/msg/Image[ignition.msgs.Image" output="screen">
   </node>
 
   <include file="$(find-pkg-share fiducial_launcher)/launch/fiducial_slam.xml">

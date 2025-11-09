@@ -1,8 +1,8 @@
 <?xml version="1.0" ?>
-<sdf version="1.5">
+<sdf version="1.9">
   <model name="fiducial_test_camera">
     <pose>4 0 1.0 0 0.0 3.14</pose>
-    <link name="link">
+    <link name="fiducial_test_camera_link">
       <pose>0.05 0.05 0.05 0 0 0</pose>
       <inertial>
         <mass>0.1</mass>
@@ -15,14 +15,14 @@
       <collision name="collision">
         <geometry>
           <box>
-            <size>0.1 0.1 0.1</size>
+            <size>1.0 1.0 1.0</size>
           </box>
         </geometry>
       </collision>
       <visual name="visual">
         <geometry>
           <box>
-            <size>0.1 0.1 0.1</size>
+            <size>1.0 1.0 1.0</size>
           </box>
         </geometry>
       </visual>
@@ -44,5 +44,9 @@
         <topic>camera</topic>
       </sensor>
     </link>
+
+    <plugin name="gazebo_model_cmd_vel_plugin" filename="libgazebo_model_cmd_vel_plugin.so">
+      <topic>/cmd_vel</topic>
+    </plugin>
   </model>
 </sdf>

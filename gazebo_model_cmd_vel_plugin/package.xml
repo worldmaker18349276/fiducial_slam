@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>gazebo_model_cmd_vel_plugin</name>
+  <version>0.1.0</version>
+  <description>Gazebo model pose control via cmd_vel</description>
+  <maintainer email="worldmaker18349276@gmail.com">worldmaker</maintainer>
+  <license>BSD-3-Clause</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>ignition-gazebo6</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

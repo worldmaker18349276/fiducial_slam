@@ -11,6 +11,7 @@
 
   <depend>fiducial_detect</depend>
   <depend>fiducial_slam</depend>
+  <depend>gazebo_model_cmd_vel_plugin</depend>
 
   <exec_depend>ros2launch</exec_depend>
 
