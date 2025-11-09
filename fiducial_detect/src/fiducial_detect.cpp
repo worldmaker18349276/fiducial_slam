@@ -129,22 +129,16 @@ class CameraModel final {
 
 class FiducialDetectNode final : public rclcpp::Node {
   public: FiducialDetectNode() : Node("fiducial_detect_node") {
+    this->declare_parameter("dictionary", 7);
+    this->declare_parameter("fiducial_sizes", "1-999: 0.14");
+    this->declare_parameter("do_pose_estimation", true);
 
-    {
-      int dicno;
-      this->get_parameter_or<int>("dictionary", dicno, 7);
-      dictionary = cv::aruco::getPredefinedDictionary(dicno);
-    }
-
+    dictionary = cv::aruco::getPredefinedDictionary(this->get_parameter("dictionary").as_int());
     detector_parameters = cv::aruco::DetectorParameters::create();
 
-    {
-      std::string fiducial_sizes_str;
-      this->get_parameter_or<std::string>("fiducial_sizes", fiducial_sizes_str, "1-999: 0.14");
-      fiducial_sizes = parseFiducialSizes(fiducial_sizes_str);
-    }
+    fiducial_sizes = parseFiducialSizes(this->get_parameter("fiducial_sizes").as_string());
 
-    this->get_parameter_or<bool>("do_pose_estimation", do_pose_estimation, true);
+    do_pose_estimation = this->get_parameter("do_pose_estimation").as_bool();
 
     camera_info_sub = create_subscription<sensor_msgs::msg::CameraInfo>(
       "camera_info", 1, std::bind(&FiducialDetectNode::cameraInfoCallback, this, std::placeholders::_1));

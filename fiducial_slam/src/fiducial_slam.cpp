@@ -32,6 +32,7 @@
 #include <chrono>
 #include <iostream>
 #include <fstream>
+#include <filesystem>
 
 #include <rclcpp/rclcpp.hpp>
 
@@ -80,12 +81,22 @@ class FiducialSlamNode final : public rclcpp::Node {
   private: std::string map_frame_id;
 
   public: FiducialSlamNode() : Node("fiducial_slam_node") {
-    this->get_parameter_or("weighting_scale", weighting_scale, 1e9);
-    this->get_parameter_or<std::string>("map_frame_id", map_frame_id, "map");
-    this->get_parameter_or("read_only_map", read_only_map, false);
-    this->get_parameter_or("systematic_error", systematic_error, 0.01);
-    this->get_parameter_or("fiducial_size", fiducial_size, 0.14);
-    this->get_parameter_or<std::string>("map_file", map_filename, std::string(getenv("HOME")) + "/.ros/slam/map.txt");
+    const std::string default_map_file = std::string(getenv("HOME")) + "/.ros/slam/map.txt";
+    this->declare_parameter("weighting_scale", 1e9);
+    this->declare_parameter("map_frame_id", "map");
+    this->declare_parameter("read_only_map", false);
+    this->declare_parameter("systematic_error", 0.01);
+    this->declare_parameter("fiducial_size", 0.14);
+    this->declare_parameter("map_file", default_map_file);
+
+    weighting_scale = this->get_parameter("weighting_scale").as_double();
+    map_frame_id = this->get_parameter("map_frame_id").as_string();
+    read_only_map = this->get_parameter("read_only_map").as_bool();
+    systematic_error = this->get_parameter("systematic_error").as_double();
+    fiducial_size = this->get_parameter("fiducial_size").as_double();
+    auto map_file_str = this->get_parameter("map_file").as_string();
+    if (map_file_str.empty()) map_file_str = default_map_file;
+    map_filename = std::filesystem::absolute(map_file_str);
     
     loadMap();
 
@@ -475,14 +486,14 @@ class FiducialSlamNode final : public rclcpp::Node {
   }
 
   // save map to file
-  private: std::string map_filename;
+  private: std::filesystem::path map_filename;
   public: bool saveMap() { return saveMap(map_filename); }
-  public: bool saveMap(const std::string& filename) {
+  public: bool saveMap(const std::filesystem::path& filename) {
     RCLCPP_INFO(this->get_logger(), "Saving map with %d fiducials to file %s",
-      (int)fiducials.size(), filename.c_str());
+      (int)fiducials.size(), filename.string().c_str());
 
     std::ofstream file;
-    file.open(filename);
+    file.open(filename, std::ios::out);
     if (file.bad()) {
       RCLCPP_WARN(this->get_logger(), "Could not open %s for write", filename.c_str());
       return false;
@@ -514,11 +525,11 @@ class FiducialSlamNode final : public rclcpp::Node {
 
   // Load map from file
   public: bool loadMap() { return loadMap(map_filename); }
-  public: bool loadMap(const std::string& filename) {
-    RCLCPP_INFO(this->get_logger(), "Load map %s", filename.c_str());
+  public: bool loadMap(const std::filesystem::path& filename) {
+    RCLCPP_INFO(this->get_logger(), "Load map %s", filename.string().c_str());
 
     std::ifstream file;
-    file.open(filename);
+    file.open(filename, std::ios::in);
     if (file.bad()) {
       RCLCPP_WARN(this->get_logger(), "Could not open %s for read", filename.c_str());
       return false;
