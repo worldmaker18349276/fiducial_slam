@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<launch>
+  <let name="world_file" value="fiducial_test_world.sdf"/>
+  <let name="world_path" value="$(find-pkg-share fiducial_launcher)/worlds/$(var world_file)"/>
+  <let name="models_dir" value="$(find-pkg-share fiducial_launcher)/models"/>
+
+  <set_env name="GZ_SIM_RESOURCE_PATH" value="$(env GZ_SIM_RESOURCE_PATH ''):$(var models_dir)"/>
+
+  <include file="$(find-pkg-share ros_gz_sim)/launch/gz_sim.launch.py">
+    <arg name="gz_args" value="-r $(var world_path)"/>
+  </include>
+  
+  <node name="bridge" pkg="ros_ign_bridge" exec="parameter_bridge"
+    args="/camera@sensor_msgs/msg/Image@ignition.msgs.Image" output="screen">
+  </node>
+
+  <include file="$(find-pkg-share fiducial_launcher)/launch/fiducial_slam.xml">
+    <arg name="map_file" value=""/>
+  </include>
+
+  <node name="rviz2" pkg="rviz2" exec="rviz2"
+    args="-d $(find-pkg-share fiducial_launcher)/rviz/fiducial_slam.rviz" output="screen">
+  </node>
+</launch>
